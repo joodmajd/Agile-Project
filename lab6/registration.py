@@ -1,0 +1,24 @@
+"""Course registration module built test-first (TDD)."""
+
+MAX_HOURS = 18
+
+
+class RegistrationError(Exception):
+    """Raised when a course registration rule is violated."""
+
+
+class Student:
+    """Represents a student and their registered courses."""
+
+    def __init__(self, student_id: str) -> None:
+        self.student_id = student_id
+        self.courses: dict[str, int] = {}
+
+    @property
+    def total_hours(self) -> int:
+        """Return total registered credit hours."""
+        return sum(self.courses.values())
+
+    def register(self, code: str, hours: int) -> None:
+        """Register a course with its credit hours."""
+        self.courses[code] = hours
