@@ -7,7 +7,7 @@
 - PO decision per story: `[accepted or rejected + brief reason]`
 - Three or more user feedback notes: `[link to feedback.md; include dates and consent-safe summaries]`
 - Backlog reorder based on feedback: `[issue keys + priority change + evidence]`
-- PO/SM rotation completed at Sprint 3 start: `[names/date; update sprint-plan.md]`
+- PO/SM rotation completed at Sprint 3 start: Ahmed Hazem (PO), Joud Mouzad (SM) on 25/11/2026 (`docs/project/sprint-plan.md`)
 - Jira burndown/velocity evidence: `[link/export]`
 
 ## Review outcome

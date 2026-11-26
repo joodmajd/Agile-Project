@@ -5,8 +5,8 @@
 - Demoed increment: `[specific working path]`
 - Stories planned / accepted: `[keys and points]` / `[keys and points]`
 - PO decision per story: `[accepted or rejected + brief reason]`
-- Five Gherkin scenarios passing: `[runner, command, result, CI link]`
-- Docker/free-host deployment: `[URL or clean run instructions]`
+- Five Gherkin scenarios passing: `pytest` (`tests/test_bdd_scenarios.py` — 5/5 scenarios in `features/practice_quiz.feature` passing), `.github/workflows/ci.yml`
+- Docker/free-host deployment: `docker compose up --build` (port `4173`) or `python server.py` (`http://localhost:4173`)
 - Jira burndown/velocity evidence: `[link/export]`
 - TA feedback and follow-up issues: `[notes]`
 
