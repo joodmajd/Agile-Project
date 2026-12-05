@@ -72,6 +72,25 @@
 <section class="section two-columns">
   <div>
     <div class="section-head compact"><div><div class="eyebrow">YOUR LEARNING</div><h2>Recent attempts</h2></div></div>
+    <form class="form-grid" action="{{ url_for('quiz_bank.index') }}" method="get">
+      <label>Course
+        <select name="history_course">
+          <option value="">All courses</option>
+          {% for course in history_courses %}
+            <option value="{{ course }}" {% if course == history_course %}selected{% endif %}>{{ course }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Week
+        <select name="history_week">
+          <option value="">All weeks</option>
+          {% for week in history_weeks %}
+            <option value="{{ week }}" {% if week == history_week %}selected{% endif %}>Week {{ week }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button class="secondary-button" type="submit">Filter history</button>
+    </form>
     <div class="stack">
       {% for attempt in history %}
         <article class="history-card"><b>{{ attempt.course }} · Week {{ attempt.week }}</b>

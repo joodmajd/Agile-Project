@@ -83,3 +83,34 @@ def test_unavailable_topic_shows_a_clear_error(client):
     )
 
     assert b"needs at least 10 published questions" in response.data
+
+
+def test_history_can_be_filtered_by_course_and_week(client, app):
+    """Students can narrow their attempt history to one topic."""
+    client.get("/")
+    visitor = _visitor_id(client)
+    repository = app.extensions["quiz_repository"]
+    for attempt_id, course, week in (
+        ("history-set312-week6", "SET312", 6),
+        ("history-set312-week7", "SET312", 7),
+        ("history-set999-week6", "SET999", 6),
+    ):
+        repository.save_attempt(
+            {
+                "id": attempt_id,
+                "visitor_id": visitor,
+                "course": course,
+                "week": week,
+                "correct": 8,
+                "total": 10,
+                "percent": 80,
+                "at": "2026-12-05T12:00:00+00:00",
+                "details": [],
+            }
+        )
+
+    response = client.get("/?history_course=SET312&history_week=7")
+
+    assert b"SET312 \xc2\xb7 Week 7" in response.data
+    assert b"SET312 \xc2\xb7 Week 6" not in response.data
+    assert b"SET999 \xc2\xb7 Week 6" not in response.data

@@ -51,6 +51,25 @@ def index():
     """Render the dashboard for the selected demo role."""
     repository = _repository()
     visitor = _visitor_id()
+    history = repository.attempts_for_visitor(visitor)
+    history_courses = sorted({attempt["course"] for attempt in history})
+    history_course = request.args.get("history_course", "").strip()
+    if history_course not in history_courses:
+        history_course = ""
+    history_weeks = sorted({attempt["week"] for attempt in history})
+    history_week_value = request.args.get("history_week", "").strip()
+    history_week = (
+        int(history_week_value)
+        if history_week_value.isdecimal()
+        and int(history_week_value) in history_weeks
+        else None
+    )
+    filtered_history = [
+        attempt
+        for attempt in history
+        if (not history_course or attempt["course"] == history_course)
+        and (history_week is None or attempt["week"] == history_week)
+    ]
     questions = repository.all_questions()
     published_count = sum(question.status == "published" for question in questions)
     review_questions = [
@@ -70,7 +89,11 @@ def index():
         review_count=len(review_questions),
         review_questions=review_questions,
         rejected_questions=rejected_questions,
-        history=repository.attempts_for_visitor(visitor),
+        history=filtered_history,
+        history_courses=history_courses,
+        history_weeks=history_weeks,
+        history_course=history_course,
+        history_week=history_week,
         result=result,
         quiz_size=QUIZ_SIZE,
     )
