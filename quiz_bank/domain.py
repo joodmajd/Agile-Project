@@ -115,13 +115,21 @@ def validate_question(question: Question) -> None:
     """Raise a useful error if a submitted multiple-choice question is invalid."""
     if not question.course.strip() or not question.prompt.strip():
         raise QuizBankError("Enter a course and question.")
-    if not 1 <= question.week <= 20:
+    if (
+        isinstance(question.week, bool)
+        or not isinstance(question.week, int)
+        or not 1 <= question.week <= 20
+    ):
         raise QuizBankError("Week must be between 1 and 20.")
     if len(question.options) != 4 or any(
         not option.strip() for option in question.options
     ):
         raise QuizBankError("Enter all four answer options.")
-    if not 0 <= question.answer < len(question.options):
+    if (
+        isinstance(question.answer, bool)
+        or not isinstance(question.answer, int)
+        or not 0 <= question.answer < len(question.options)
+    ):
         raise QuizBankError("Select a valid correct answer.")
     if not question.explanation.strip():
         raise QuizBankError("Enter an explanation.")
