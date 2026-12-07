@@ -58,6 +58,7 @@
       <h2>{{ result.course }} · Week {{ result.week }}</h2></div>
       <span class="tag">{{ result.correct }}/{{ result.total }} · {{ result.percent }}%</span>
     </div>
+    <a class="secondary-button" href="#practice">Try another quiz</a>
     {% for detail in result.details %}
       <article class="explanation {% if detail.answer == detail.correct_answer %}right{% else %}wrong{% endif %}">
         <b>{{ loop.index }}. {{ detail.prompt }}</b><br>
