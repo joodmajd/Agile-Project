@@ -63,7 +63,9 @@ def test_quiz_requires_all_answers_and_records_the_original_topic(client, app):
     assert attempt["course"] == "SET312"
     assert attempt["week"] == 6
     assert attempt["percent"] == 100
-    assert b"Correct answer:" in client.get(f"/?attempt={attempt['id']}").data
+    result_page = client.get(f"/?attempt={attempt['id']}")
+    assert b"Correct answer:" in result_page.data
+    assert b"Try another quiz" in result_page.data
 
 
 def _active_quiz_id(client):
