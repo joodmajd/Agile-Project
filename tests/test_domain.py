@@ -92,3 +92,9 @@ def test_question_validation_rejects_missing_options():
 
     with pytest.raises(QuizBankError, match="all four"):
         validate_question(invalid_question)
+
+
+def test_quiz_rejects_non_positive_size():
+    """US10: create_quiz rejects a requested size smaller than 1."""
+    with pytest.raises(QuizBankError, match="at least one"):
+        create_quiz(seed_questions(), "SET312", 6, size=0)
