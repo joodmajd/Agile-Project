@@ -12,7 +12,7 @@ This is the team's screenshot-aligned backlog: four epics, four stories each. Th
 |  | US06 | Approve questions | Highest | 2 | Given a draft passes review, when the instructor approves it, then its status becomes approved and it remains unavailable to students until published. |
 |  | US07 | Reject questions with feedback | High | 3 | Given a draft or approved question needs changes, when the instructor rejects it with a reason, then it becomes rejected, stays out of quizzes, and the author can see the feedback. |
 |  | US08 | Publish approved questions | Highest | 2 | Given a question is approved, when the instructor publishes it, then its status becomes published and it becomes eligible for quizzes matching its course/week. Draft, approved, and rejected questions are never quiz-eligible. |
-| **3. Practice Quiz** | US09 | Select course and week | High | 3 | Given the student chooses a course and week, when a quiz starts, then only published questions with both matching tags are considered. |
+| **3. Practice Quiz** | US09 | Select course and week | High | 3 | Given the student is choosing a topic, when available course/week choices are shown, then each choice has a human-readable course label and week/topic context instead of an unexplained code alone; when a quiz starts, only published questions with both matching tags are considered. |
 |  | US10 | Generate random 10-question quiz | Highest | 5 | Given at least ten matching published questions exist, when a quiz starts, then exactly ten distinct questions are selected at random. If fewer than ten exist, the app gives a clear message and does not start a partial quiz. |
 |  | US11 | Answer questions | Highest | 3 | Given an active quiz, when the student selects an option for every question, then answers are retained until submission; submission is blocked while any question is unanswered. |
 |  | US12 | Calculate quiz score | Highest | 3 | Given a submitted quiz with C correct answers out of N, when the result is calculated, then the correct count and percentage `round(C ÷ N × 100)` are displayed. |
@@ -38,3 +38,11 @@ Use the IDs above as Jira issue summaries/labels (or map them to your existing i
 | Sprint 4 (Week 11) | Ship fixes and changes selected from real user feedback; release v1.0. | Reprioritized feedback issues | Re-estimate in Jira |
 
 These allocations total the row sum of 43 and match the current Jira sprint assignments. They are a plan, not evidence of completed work or accepted velocity. Sprint 2 and Sprint 3 each total 17 points; revisit the selected scope against the team's actual capacity during sprint planning.
+
+## Feedback candidate (not yet estimated or confirmed in Jira)
+
+The notes in `feedback.md` include one request to retry after viewing a score. Keep this candidate separate from the 16-story point total until the team confirms the intended behavior and ranks it in Jira.
+
+| Local ID | Candidate story | Evidence / priority | Acceptance criterion | Story points |
+|---|---|---|---|---:|
+| US17 | Start another quiz attempt from results | One reported request; unranked pending follow-up on same questions versus a fresh quiz. | Given a student has completed a quiz, when they request another attempt for the same course and week, then a separate attempt starts and the original result remains in history; the team must decide whether the retry reuses or randomizes questions before implementation. | TBD |
